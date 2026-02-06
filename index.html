@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Merlin ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#ffd1dc,#ff9eb5);
+    overflow:hidden;
+}
+
+/* Floating hearts */
+.heart{
+    position:absolute;
+    width:16px;height:16px;
+    background:#ff4d6d;
+    transform:rotate(45deg);
+    animation:float 6s infinite;
+    opacity:.6;
+}
+.heart::before,.heart::after{
+    content:"";position:absolute;
+    width:16px;height:16px;
+    background:#ff4d6d;border-radius:50%;
+}
+.heart::before{top:-8px;left:0}
+.heart::after{left:-8px;top:0}
+@keyframes float{
+    0%{transform:translateY(0) rotate(45deg);opacity:0}
+    50%{opacity:.8}
+    100%{transform:translateY(-800px) rotate(45deg);opacity:0}
+}
+
+/* Pages */
+.page{
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:opacity .8s ease, transform .8s ease;
+}
+.hidden{
+    opacity:0;
+    pointer-events:none;
+    transform:scale(.95);
+}
+
+/* Card */
+.card{
+    background:rgba(255,255,255,.25);
+    backdrop-filter:blur(14px);
+    padding:45px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 25px 50px rgba(0,0,0,.2);
+    max-width:360px;
+}
+
+/* Animated Name */
+.name span{
+    font-size:38px;
+    font-weight:600;
+    color:#b30047;
+    display:inline-block;
+    animation:glow 1.5s infinite alternate;
+}
+.name span:nth-child(n){
+    animation-delay:calc(var(--i)*0.15s);
+}
+@keyframes glow{
+    from{text-shadow:0 0 5px #ff6f91}
+    to{text-shadow:0 0 15px #ff1e56}
+}
+
+.rose{font-size:70px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.15)}}
+
+p{margin:18px 0;color:#5a1a2c;font-size:15px}
+
+button{
+    background:linear-gradient(135deg,#ff4d6d,#ff758f);
+    border:none;
+    padding:12px 28px;
+    border-radius:30px;
+    color:#fff;
+    font-size:15px;
+    cursor:pointer;
+    transition:.3s;
+    box-shadow:0 12px 25px rgba(255,77,109,.45);
+}
+button:hover{transform:translateY(-3px)}
+
+/* Love Letter Popup */
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.4);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    pointer-events:none;
+    transition:.4s;
+}
+.popup.active{
+    opacity:1;
+    pointer-events:auto;
+}
+.popup-content{
+    background:#fff0f5;
+    padding:30px;
+    border-radius:20px;
+    max-width:320px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.3);
+}
+.popup-content h2{color:#b30047;margin-bottom:10px}
+.popup-content p{font-size:14px}
+.close{
+    margin-top:15px;
+    background:#ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<script>
+for(let i=0;i<25;i++){
+    let h=document.createElement("div");
+    h.className="heart";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDelay=Math.random()*5+"s";
+    h.style.animationDuration=4+Math.random()*4+"s";
+    document.body.appendChild(h);
+}
+</script>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <div class="card">
+        <div class="rose">🌹</div>
+        <div class="name">
+            <span style="--i:1">M</span>
+            <span style="--i:2">e</span>
+            <span style="--i:3">r</span>
+            <span style="--i:4">l</span>
+            <span style="--i:5">i</span>
+            <span style="--i:6">n</span>
+        </div>
+        <p>
+            This rose isn’t just a flower,  
+            it’s a feeling I couldn’t ignore.
+        </p>
+        <button onclick="nextPage()">Go On →</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+    <div class="card">
+        <h1 style="color:#b30047">For You ❤️</h1>
+        <p>
+            Some people enter quietly,  
+            but change everything.
+        </p>
+        <button onclick="openLetter()">Read My Letter 💌</button>
+    </div>
+</div>
+
+<!-- Love Letter -->
+<div class="popup" id="letter">
+    <div class="popup-content">
+        <h2>Merlin 🌹</h2>
+        <p>
+            I don’t know when it happened,  
+            but somewhere between small talks  
+            and shared smiles, you became  
+            someone I genuinely care about.
+            <br><br>
+            This rose is my way of saying  
+            you matter more than you think.
+        </p>
+        <button class="close" onclick="closeLetter()">Close</button>
+    </div>
+</div>
+
+<script>
+function nextPage(){
+    page1.classList.add("hidden");
+    page2.classList.remove("hidden");
+}
+function openLetter(){
+    letter.classList.add("active");
+}
+function closeLetter(){
+    letter.classList.remove("active");
+}
+</script>
+
+</body>
+</html>
